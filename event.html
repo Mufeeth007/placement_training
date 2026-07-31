@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:400px;
+            background:#fff;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .box{
+            margin-bottom:20px;
+            border-bottom:1px solid #ddd;
+            padding-bottom:15px;
+        }
+
+        .box:last-child{
+            border-bottom:none;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:6px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        p{
+            margin-top:10px;
+            background:#e9ecef;
+            padding:10px;
+            border-radius:5px;
+            text-align:center;
+            font-weight:bold;
+            color:#333;
+            min-height:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Simple Calculator</h2>
+
+    <!-- Addition -->
+    <div class="box">
+        <input type="text" placeholder="Enter First Number" id="num1">
+        <input type="text" placeholder="Enter Second Number" id="num2">
+        <button onclick="add()">Addition</button>
+        <p id="r1"></p>
+    </div>
+
+    <!-- Subtraction -->
+    <div class="box">
+        <input type="text" placeholder="Enter First Number" id="num3">
+        <input type="text" placeholder="Enter Second Number" id="num4">
+        <button onclick="sub()">Subtraction</button>
+        <p id="r2"></p>
+    </div>
+
+    <!-- Multiplication -->
+    <div class="box">
+        <input type="text" placeholder="Enter First Number" id="num5">
+        <input type="text" placeholder="Enter Second Number" id="num6">
+        <button onclick="mul()">Multiplication</button>
+        <p id="r3"></p>
+    </div>
+
+    <!-- Division -->
+    <div class="box">
+        <input type="text" placeholder="Enter First Number" id="num7">
+        <input type="text" placeholder="Enter Second Number" id="num8">
+        <button onclick="divi()">Division</button>
+        <p id="r4"></p>
+    </div>
+
+</div>
+
+<script>
+
+    function add(){
+        var a = Number(document.getElementById("num1").value);
+        var b = Number(document.getElementById("num2").value);
+        var c = a + b;
+        document.getElementById("r1").innerHTML = "Result: " + c;
+    }
+
+    function sub(){
+        var a = Number(document.getElementById("num3").value);
+        var b = Number(document.getElementById("num4").value);
+        var c = a - b;
+        document.getElementById("r2").innerHTML = "Result: " + c;
+    }
+
+    function mul(){
+        var a = Number(document.getElementById("num5").value);
+        var b = Number(document.getElementById("num6").value);
+        var c = a * b;
+        document.getElementById("r3").innerHTML = "Result: " + c;
+    }
+
+    function divi(){
+        var a = Number(document.getElementById("num7").value);
+        var b = Number(document.getElementById("num8").value);
+
+        if(b == 0){
+            document.getElementById("r4").innerHTML = "Cannot divide by zero!";
+        }
+        else{
+            var c = a / b;
+            document.getElementById("r4").innerHTML = "Result: " + c;
+        }
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+const express=require("express");
+const app=express();
+app.get('/',(req,res)=>{
+    res.send("Hello Students");
+});
+
+app.get('/login',(req,res)=>{
+    res.send("Login Pagr Done");
+});
+
+app.post('/submit',(req,res)=>{
+    res.send("Submit Sucess");
+});
+
+app.put('/update',(req,res)=>{
+    res.send("update Sucess");
+});
+
+app.delete('/delete',(req,res)=>{
+    res.send("Delete Sucess");
+});
+
+app.listen(3000,()=>{
+    console.log("Server is running on port 3000");
+});
